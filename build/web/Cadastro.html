@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Ciber desafio</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+        <header class="topo">
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="Desafio.html" aria-current="page">Desafio</a>
+            </nav>
+        </header>
+        <div>
+            <h1>Desafio ciber segurança</h1>
+            <form method="POST" action="Cadastro.jsp">
+                <label>nome do cliente: <input type="text" name="nome" required></label><p>
+                <label>email: <input type="text" name="email" required></label><p>
+            <div class="questao">
+            1. Um funcionário recebe um e-mail aparentemente enviado pelo setor de RH, solicitando que atualize sua senha por meio de um link. O endereço do remetente possui um domínio ligeiramente diferente do oficial. Qual é a atitude mais adequada? <br>
+            <label><input type="radio" name="r1" value="1" required> Clicar no link e verificar se o site possui logotipo da empresa.</label><br>
+            <label><input type="radio" name="r1" value="2" required> Responder ao e-mail solicitando confirmação.</label><br>
+            <label><input type="radio" name="r1" value="3" required> Acessar o sistema diretamente pelo endereço oficial e comunicar o possível phishing.</label><br>
+            <label><input type="radio" name="r1" value="4" required> Encaminhar o link para colegas verificarem se funciona.</label><br>
+                        
+            </div>
+            <div class="questao">
+            2. Qual é a principal vantagem de utilizar um gerenciador de senhas? <br>
+            <label><input type="radio" name="r2" value="1" required> Permitir o armazenamento de senhas únicas e complexas, protegidas por uma credencial principal.</label><br>
+            <label><input type="radio" name="r2" value="2" required> Eliminar completamente a possibilidade de invasões.</label><br>
+            <label><input type="radio" name="r2" value="3" required> Dispensar a utilização de autenticação multifator.</label><br>
+            <label><input type="radio" name="r2" value="4" required>  Compartilhar automaticamente todas as senhas entre usuários.</label><br>
+            
+            </div>
+            <div class="questao">
+            3. Um usuário instala um aplicativo aparentemente legítimo, mas ele solicita acesso à câmera, microfone, contatos e localização sem que essas permissões sejam necessárias. Qual é o principal risco? <br><!-- comment -->
+            <label><input type="radio" name="r3" value="1" required> Redução da velocidade de carregamento das páginas.</label><br>
+            <label><input type="radio" name="r3" value="2" required> Aumento do consumo de armazenamento.</label><br>
+            <label><input type="radio" name="r3" value="3" required> Impedimento de atualizações futuras</label><br>
+            <label><input type="radio" name="r3" value="4" required> Coleta indevida de informações e possível violação de privacidade.</label><br>
+            
+            </div>
+            <div class="questao">
+            4. Qual alternativa descreve corretamente a diferença entre autenticação e autorização?<br><!-- comment -->
+            <label><input type="radio" name="r4" value="1" required> Autenticação define permissões, enquanto autorização verifica a identidade</label><br>
+            <label><input type="radio" name="r4" value="2" required> Autenticação verifica quem é o usuário, enquanto autorização determina o que ele pode acessar.</label><br>
+            <label><input type="radio" name="r4" value="3" required> Ambas representam exatamente o mesmo processo.</label><br>
+            <label><input type="radio" name="r4" value="4" required> Autorização é utilizada exclusivamente para proteger redes Wi-Fi.</label><br>
+            
+            </div>
+            <div class="questao">
+            5. Uma empresa percebe que diversos computadores começaram a apresentar arquivos inacessíveis e uma mensagem exigindo pagamento em criptomoedas. Qual ameaça provavelmente está ocorrendo? <br>
+            <label><input type="radio" name="r5" value="1" required> Spyware.</label><br>
+            <label><input type="radio" name="r5" value="2" required> Adware.</label><br>
+            <label><input type="radio" name="r5" value="3" required> Ransomware.</label><br>
+            <label><input type="radio" name="r5" value="4" required> Keylogger.</label><br>
+
+            
+            </div>
+            <div class="questao">
+            6. Por que utilizar HTTPS não garante que um site seja confiável?<br>
+            <label><input type="radio" name="r6" value="1" required> Porque o HTTPS apenas protege a comunicação por criptografia, não garantindo que o proprietário do site seja legítimo.</label><br>
+            <label><input type="radio" name="r6" value="2" required> Porque o HTTPS funciona somente em redes privadas.</label><br>
+            <label><input type="radio" name="r6" value="3" required> Porque qualquer site HTTPS é automaticamente livre de vírus.</label><br>
+            <label><input type="radio" name="r6" value="4" required> Porque o HTTPS não utiliza certificados digitais.</label>
+ <br>
+
+            </div>
+            <div class="questao">
+            7. Um funcionário recebe uma ligação de alguém que afirma ser do suporte técnico e solicita sua senha para realizar uma manutenção urgente. Qual técnica de ataque está sendo utilizada? <br>
+            <label><input type="radio" name="r7" value="1" required> SQL Injection.</label><br>
+            <label><input type="radio" name="r7" value="2" required> DDoS.</label><br>
+            <label><input type="radio" name="r7" value="3" required> Spoofing de DNS.</label><br>
+            <label><input type="radio" name="r7" value="4" required> Engenharia social.</label><br>
+
+            </div>
+            <div class="questao">
+            8. Qual é a principal finalidade de uma política de menor privilégio em uma organização? <br>
+            <label><input type="radio" name="r8" value="1" required> Garantir que todos os funcionários tenham acesso administrativo.</label><br>
+            <label><input type="radio" name="r8" value="2" required> Limitar os acessos de cada usuário ao mínimo necessário para suas funções.</label><br>
+            <label><input type="radio" name="r8" value="3" required> Impedir que funcionários utilizem computadores pessoais.</label><br>
+            <label><input type="radio" name="r8" value="4" required> Eliminar a necessidade de monitoramento dos sistemas.</label><br>
+
+            </div>
+            <input type="submit" value="ENVIAR">
+            </form>
+        
+        </div>
+    </body>
+</html>
