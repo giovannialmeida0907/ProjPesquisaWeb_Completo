@@ -1,8 +1,8 @@
 
 :root {
    
-    --img-banner: url("../images/imagem-padrao.svg");   
-    --img-cartao: url("../images/imagem-padrao.svg");   
+    --img-banner: url("../images/im01");   
+    --img-cartao: url("../images/im02");   
 
 
     --cabecalho:    #231f20;
@@ -554,7 +554,7 @@ main > p {
 }
 main > a {                                       
     grid-area: 3 / 1
-    justify-self: center;
+    justify-self:center;
     display: flex;
     align-items: center;
     justify-content: center;
