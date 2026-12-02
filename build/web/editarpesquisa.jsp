@@ -17,12 +17,6 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header class="topo">
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="Desafio.html" aria-current="page">Desafio</a>
-            </nav>
-        </header>
         <% String nom = request.getParameter("nome");
         String email="";
         boolean achou=false;

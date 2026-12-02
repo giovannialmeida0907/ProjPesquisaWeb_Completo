@@ -9,12 +9,12 @@
 <%@page import="util.Html"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
-    request.setCharacterEncoding("UTF-8"); 
-    if (request.getParameter("nome") == null) {   
+    request.setCharacterEncoding("UTF-8"); // acentos no nome/email
+    if (request.getParameter("nome") == null) {   // abriu a página sem passar pelo formulário
         response.sendRedirect("Cadastro.html");
         return;
     }
-
+    // buscando os dados do formulário
     String nome=request.getParameter("nome");
     String email=request.getParameter("email");
     int r1=Integer.parseInt(request.getParameter("r1"));
@@ -25,9 +25,9 @@
     int r6=Integer.parseInt(request.getParameter("r6"));
     int r7=Integer.parseInt(request.getParameter("r7"));
     int r8=Integer.parseInt(request.getParameter("r8"));
-   
+    // criando a instância da classe modelo
     PesquisaBean pesq = new PesquisaBean();
-    
+    // encapsulando
     pesq.setNome(nome);
     pesq.setEmail(email);
     pesq.setR1(r1);
@@ -43,8 +43,9 @@
     try {
         cadastrou = pesquisa.Inserir(pesq);
     } catch (Exception e) {
-        System.out.println("Erro ao cadastrar: " + e);   
-    
+        System.out.println("Erro ao cadastrar: " + e);   // banco fora do ar, por exemplo
+    }
+    // nota do usuário e página para onde ele será levado
     int acertos = Gabarito.contarAcertos(new int[]{r1, r2, r3, r4, r5, r6, r7, r8});
     String destino = "Listar.jsp?nome=" + java.net.URLEncoder.encode(nome, "UTF-8");
 %>
@@ -59,12 +60,6 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header class="topo">
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="Desafio.html" aria-current="page">Desafio</a>
-            </nav>
-        </header>
         <% if (cadastrou) { %>
         <div class="concluido nivel-<%= Gabarito.nivel(acertos) %>">
             <p class="rotulo">agente: <%= Html.escapar(nome) %></p>

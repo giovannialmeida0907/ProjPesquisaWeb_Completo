@@ -8,8 +8,8 @@
 <%@page import="util.Html"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%
-    request.setCharacterEncoding("UTF-8"); 
-    if (request.getParameter("nome") == null) {   
+    request.setCharacterEncoding("UTF-8"); // acentos no nome/email
+    if (request.getParameter("nome") == null) {   // abriu a página sem passar pelo formulário
         response.sendRedirect("Listar.jsp");
         return;
     }
@@ -25,7 +25,7 @@
     int pg8=Integer.parseInt(request.getParameter("r8"));
     EditarDAO edit = new EditarDAO();
     boolean refez = edit.Editar(nome,mail,pg1,pg2,pg3,pg4,pg5,pg6,pg7,pg8);
-    
+    // nova nota do usuário e página para onde ele será levado
     int acertos = Gabarito.contarAcertos(new int[]{pg1, pg2, pg3, pg4, pg5, pg6, pg7, pg8});
     String destino = "Listar.jsp?nome=" + java.net.URLEncoder.encode(nome, "UTF-8");
 %>
@@ -40,12 +40,6 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header class="topo">
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="Desafio.html" aria-current="page">Desafio</a>
-            </nav>
-        </header>
         <% if (refez) { %>
         <div class="concluido nivel-<%= Gabarito.nivel(acertos) %>">
             <p class="rotulo">agente: <%= Html.escapar(nome) %></p>

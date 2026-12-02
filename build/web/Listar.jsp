@@ -17,16 +17,10 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body class="largo">
-        <header class="topo">
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="Desafio.html" aria-current="page">Desafio</a>
-            </nav>
-        </header>
         <div>
            <h1>Listar Pesquisa</h1>
            <%
-             
+             // pesquisa selecionada: vem do fim do cadastro ou do botão "Ver respostas"
              String sel = request.getParameter("nome");
              String dono = "";
              if (sel != null && sel.trim().length() > 0){
@@ -114,8 +108,8 @@
            <table>
                <thead>
                    <tr>
-                       <th>nome</th>
-                       <th>email</th>
+                       <th>nome</th><!-- comment -->
+                       <th>email</th><!-- comment -->
                        <th>acertos</th>
                        <th>nota</th>
                        <th>ações</th>
@@ -123,9 +117,9 @@
                </thead>  
                <tbody>
                    <%
-                     int cadastradas = 0;                                  
-                     int somaAcertos = 0;                                  
-                     int[][] contagem = new int[Gabarito.total()][5];      
+                     int cadastradas = 0;                                  // numero de entrevistados
+                     int somaAcertos = 0;                                  // acertos de todos os entrevistados
+                     int[][] contagem = new int[Gabarito.total()][5];      // contagem[q][a] = quantos marcaram a alternativa a da questao q+1
                      try{  
                        PreparedStatement sql;
                        ResultSet lista;
@@ -162,7 +156,7 @@
                        </td>
                    </tr>
                    <%
-                       }
+                       }// fecha o while
                        conexao.close();
                        if (cadastradas == 0){
                          out.println("<tr><td colspan='5'>Nenhuma pesquisa cadastrada ainda.</td></tr>");

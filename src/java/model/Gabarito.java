@@ -2,11 +2,7 @@ package model;
 
 import java.util.Locale;
 
-/**
- * Gabarito do Ciber Desafio: enunciado, alternativas e resposta correta de cada questao.
- * Os textos abaixo precisam ser iguais aos de Cadastro.html (formulario estatico).
- * Para mudar a resposta certa de uma questao, altere apenas o vetor CORRETAS.
- */
+
 public class Gabarito {
 
     public static final String[] ENUNCIADOS = {
@@ -71,14 +67,14 @@ public class Gabarito {
         }
     };
 
-    
+   
     public static final int[] CORRETAS = {3, 1, 4, 2, 3, 1, 4, 2};
 
     public static int total() {
         return CORRETAS.length;
     }
 
-   
+    
     public static int contarAcertos(int[] respostas) {
         int acertos = 0;
         for (int i = 0; i < CORRETAS.length && i < respostas.length; i++) {
@@ -89,7 +85,7 @@ public class Gabarito {
         return acertos;
     }
 
-   
+  
     public static double calcularNota(int acertos) {
         return acertos * 10.0 / total();
     }
@@ -103,7 +99,7 @@ public class Gabarito {
         return acertos * 100 / total();
     }
 
-    
+   
     public static String nivel(int acertos) {
         return nivelPorPercentual(percentual(acertos));
     }
@@ -118,6 +114,8 @@ public class Gabarito {
         return "baixa";
     }
 
+  
+
    
     public static double mediaNota(int somaAcertos, int entrevistados) {
         if (entrevistados == 0) {
@@ -126,7 +124,7 @@ public class Gabarito {
         return somaAcertos * 10.0 / (entrevistados * total());
     }
 
-    
+   
     public static int arredondar(int parte, int totalGeral) {
         if (totalGeral == 0) {
             return 0;
@@ -139,7 +137,7 @@ public class Gabarito {
         return String.format(Locale.forLanguageTag("pt-BR"), "%.1f", valor);
     }
 
-    
+ 
     public static String formatarPercentual(int parte, int totalGeral) {
         if (totalGeral == 0) {
             return "0%";

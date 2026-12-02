@@ -9,12 +9,12 @@
 <%
     request.setCharacterEncoding("UTF-8");
     String nome=request.getParameter("nome");
-    if (nome == null) {   
+    if (nome == null) {   // abriu a página sem escolher uma pesquisa
         response.sendRedirect("Listar.jsp");
         return;
     }
     boolean falhou = false;
-    
+    // só exclui depois da confirmação (o botão "Sim, excluir" envia o formulário por POST)
     if (request.getMethod().equalsIgnoreCase("POST")) {
         ExcluirDAO excluir = new ExcluirDAO();
         boolean excluiu = false;
@@ -39,12 +39,6 @@
         <link rel="stylesheet" href="css/style.css">
     </head>
     <body>
-        <header class="topo">
-            <nav>
-                <a href="index.html">Início</a>
-                <a href="Desafio.html" aria-current="page">Desafio</a>
-            </nav>
-        </header>
         <div class="confirmar">
         <% if (falhou) { %>
             <p class="rotulo">falha na exclusão</p>
